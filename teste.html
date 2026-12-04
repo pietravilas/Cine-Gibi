@@ -1,0 +1,699 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Minha Vida | Pietra Vilas Boas</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #1b0b11;
+    color: #f0e2ce;
+    font-family: Georgia, serif;
+}
+
+/* CAPA */
+
+.inicio {
+    min-height: 680px;
+    background:
+        linear-gradient(rgba(25,8,15,0.48), rgba(25,8,15,0.85)),
+        url("fundo.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px 20px;
+    border-bottom: 3px solid #b99459;
+    position: relative;
+}
+
+.inicio::before {
+    content: "";
+    position: absolute;
+    inset: 18px;
+    border: 1px solid #d5b77e;
+    pointer-events: none;
+}
+
+.inicio .subtitulo {
+    color: #e4c68e;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.inicio h1 {
+    font-size: clamp(55px, 10vw, 100px);
+    font-weight: normal;
+    color: #f4dfb6;
+    text-shadow: 2px 4px 15px #000;
+}
+
+.inicio .nome {
+    letter-spacing: 7px;
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+.inicio .frase {
+    margin-top: 35px;
+    font-style: italic;
+    font-size: 19px;
+    color: #e8d1b3;
+}
+
+.inicio a {
+    margin-top: 40px;
+    padding: 15px 30px;
+    border: 1px solid #d5b77e;
+    color: #f4dfb6;
+    text-decoration: none;
+    letter-spacing: 3px;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.inicio a:hover {
+    background: #762d43;
+}
+
+/* MENU */
+
+.menu {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 22px;
+    background: #12070c;
+    border-bottom: 1px solid #88643e;
+}
+
+.menu a {
+    color: #dfc18b;
+    text-decoration: none;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.menu a:hover {
+    color: white;
+}
+
+/* FRASE DECORATIVA */
+
+.frase-central {
+    text-align: center;
+    padding: 75px 20px;
+    background: #281019;
+}
+
+.frase-central .rosa {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.frase-central p {
+    font-size: 23px;
+    font-style: italic;
+    color: #e5c28c;
+    line-height: 1.7;
+}
+
+.frase-central span {
+    display: block;
+    color: #a77b65;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin-top: 20px;
+}
+
+/* TÍTULOS */
+
+.titulo-secao {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.titulo-secao .numero {
+    color: #b99459;
+    letter-spacing: 5px;
+    font-size: 12px;
+}
+
+.titulo-secao h2 {
+    font-size: 38px;
+    font-weight: normal;
+    color: #e7c58f;
+    margin: 12px 0;
+}
+
+.titulo-secao .linha {
+    color: #b99459;
+    font-size: 20px;
+}
+
+/* HISTÓRIA */
+
+.historia {
+    max-width: 1050px;
+    margin: 80px auto;
+    padding: 55px;
+    background: #eadcc5;
+    color: #44212b;
+    border: 7px double #a98450;
+    outline: 1px solid #a98450;
+    outline-offset: 7px;
+}
+
+.historia .titulo-secao h2 {
+    color: #65283c;
+}
+
+.historia .titulo-secao .numero {
+    color: #986d43;
+}
+
+.historia p {
+    font-size: 16px;
+    line-height: 2;
+    text-align: justify;
+    margin-bottom: 20px;
+}
+
+.foto-casal {
+    display: block;
+    width: 75%;
+    max-width: 450px;
+    margin: 35px auto 0;
+    padding: 9px;
+    background: #fff9ec;
+    border: 1px solid #ad8956;
+    box-shadow: 0 8px 20px #39202a40;
+    transform: rotate(-1deg);
+}
+
+/* CURIOSIDADES */
+
+.curiosidades {
+    max-width: 1050px;
+    margin: 90px auto;
+    padding: 40px;
+    background:
+        linear-gradient(135deg, #49202f, #271018);
+    border: 1px solid #b99459;
+    box-shadow: 0 10px 30px #00000050;
+}
+
+.curiosidades .introducao {
+    text-align: center;
+    margin-bottom: 35px;
+    font-style: italic;
+}
+
+.lista-curiosidades {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.item-curiosidade {
+    padding: 23px;
+    background: #32151f;
+    border: 1px solid #896143;
+    line-height: 1.7;
+    transition: 0.3s;
+}
+
+.item-curiosidade:hover {
+    background: #61283b;
+    transform: translateY(-4px);
+}
+
+.item-curiosidade span {
+    color: #d8b77c;
+    margin-right: 10px;
+}
+
+/* BIBLIOTECA */
+
+.biblioteca {
+    padding: 75px 20px;
+    text-align: center;
+    background:
+        linear-gradient(rgba(24,8,14,0.75), rgba(24,8,14,0.85)),
+        url("fundo.jpeg");
+    background-size: cover;
+    background-position: center;
+    border-top: 2px solid #b99459;
+    border-bottom: 2px solid #b99459;
+}
+
+.biblioteca h2 {
+    font-size: 38px;
+    font-weight: normal;
+    color: #e7c58f;
+    margin-bottom: 20px;
+}
+
+.biblioteca .livros {
+    font-size: 45px;
+    margin: 25px;
+}
+
+.biblioteca p {
+    max-width: 600px;
+    margin: auto;
+    line-height: 1.9;
+    font-style: italic;
+}
+
+/* FUTURO */
+
+.futuro {
+    max-width: 1050px;
+    margin: 90px auto;
+    padding: 50px;
+    background: #351923;
+    border: 1px solid #b99459;
+}
+
+.futuro p {
+    font-size: 16px;
+    line-height: 2;
+    text-align: justify;
+    margin-bottom: 25px;
+}
+
+/* MEMÓRIAS */
+
+.memoria {
+    margin-top: 40px;
+    padding: 35px;
+    background: #eadcc5;
+    color: #44212b;
+    border: 5px double #a98450;
+}
+
+.memoria h3 {
+    color: #762d43;
+    text-align: center;
+    font-size: 27px;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.memoria p {
+    line-height: 2;
+}
+
+.galeria {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.galeria img {
+    width: 230px;
+    height: 270px;
+    object-fit: cover;
+    padding: 9px;
+    background: #eadcc5;
+    border: 1px solid #b99459;
+    box-shadow: 0 8px 18px #00000060;
+    transition: 0.4s;
+}
+
+.galeria img:nth-child(odd) {
+    transform: rotate(-2deg);
+}
+
+.galeria img:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.galeria img:hover {
+    transform: scale(1.06) rotate(0deg);
+}
+
+/* FINAL CINEMATOGRÁFICO */
+
+.final {
+    text-align: center;
+    padding: 90px 20px;
+    background:
+        linear-gradient(#1b0b11dd, #1b0b11ee),
+        url("fundo.jpeg");
+    background-position: center;
+    background-size: cover;
+    border-top: 2px solid #b99459;
+}
+
+.final h2 {
+    font-size: 40px;
+    font-weight: normal;
+    color: #e7c58f;
+    margin-bottom: 20px;
+}
+
+.final p {
+    font-style: italic;
+    color: #e0c9a8;
+    line-height: 2;
+}
+
+/* RODAPÉ */
+
+footer {
+    background: #10060a;
+    padding: 30px;
+    text-align: center;
+    border-top: 1px solid #a98450;
+}
+
+footer p {
+    color: #d4b47b;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+/* CELULAR */
+
+@media (max-width: 650px) {
+
+    .inicio {
+        min-height: 550px;
+    }
+
+    .inicio .nome {
+        letter-spacing: 3px;
+    }
+
+    .menu {
+        gap: 18px;
+    }
+
+    .historia, .curiosidades, .futuro {
+        margin: 35px 15px;
+        padding: 25px;
+    }
+
+    .lista-curiosidades {
+        grid-template-columns: 1fr;
+    }
+
+    .titulo-secao h2,
+    .biblioteca h2 {
+        font-size: 29px;
+    }
+
+    .foto-casal {
+        width: 100%;
+    }
+
+    .memoria {
+        padding: 20px;
+    }
+
+    .galeria img {
+        width: 100%;
+        max-width: 320px;
+        height: 300px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- CAPA -->
+
+<div class="inicio">
+
+    <p class="subtitulo">✦ UMA HISTÓRIA ESCRITA EM ESTRELAS ✦</p>
+
+    <h1>Minha Vida</h1>
+
+    <p class="nome">PIETRA VILAS BOAS</p>
+
+    <p class="frase">
+        Cada estrela guarda uma parte da minha história.
+    </p>
+
+    <a href="#historia">ABRIR MEU LIVRO</a>
+
+</div>
+
+<!-- MENU -->
+
+<nav class="menu">
+    <a href="#historia">MINHA HISTÓRIA</a>
+    <a href="#curiosidades">CURIOSIDADES</a>
+    <a href="#sonhos">MEUS SONHOS</a>
+    <a href="#memorias">MEMÓRIAS</a>
+</nav>
+
+<!-- FRASE -->
+
+<div class="frase-central">
+
+    <div class="rosa">🌹</div>
+
+    <p>
+        "A beleza está nas histórias<br>
+        que carregamos."
+    </p>
+
+    <span>✦ ENTRE CONTOS DE FADAS E MEMÓRIAS ✦</span>
+
+</div>
+
+<!-- HISTÓRIA DA FAMÍLIA -->
+
+<section class="historia" id="historia">
+
+    <div class="titulo-secao">
+        <p class="numero">CAPÍTULO I</p>
+        <h2>Como tudo começou</h2>
+        <div class="linha">❦ ✦ ❦</div>
+    </div>
+
+    <p>
+        No dia 30/04/2010, às 15:10, esse casal da foto abaixo teve
+        sua tão desejada primeira filha, uma garota de cabelos e
+        olhos claros, e a nomearam de Pietra Vilas Boas
+        (significado: Pedra Aldeia Boa).
+    </p>
+
+    <p>
+        Antes de contar a história de Pietra, temos que relembrar
+        como esse casal se conheceu: era uma vez uma mulher de
+        20 e poucos anos chamada Pollyana Custodio. Pollyana
+        trabalhava na Coop de Mauá durante a manhã e a tarde.
+    </p>
+
+    <p>
+        Era um dia de trabalho normal (ou pelo menos era o que ela
+        achava), mas um de seus clientes, que estava passando as
+        compras, teve uma breve conversa com ela e, no meio de
+        tudo, ele disse que ia trazer um almoço para ela.
+    </p>
+
+    <p>
+        Se passou uma hora e o mesmo homem (alto e moreno, de
+        olhos verdes) voltou para lhe entregar a comida e se
+        apresentou como Edgar Pranevicius Vilas Boas. Ambos
+        passaram seus números e, após isso, nunca mais perderam
+        o contato.
+    </p>
+
+    <p>
+        Após idas e vindas, o casal finalmente teve seu casamento
+        e foram morar juntos com seu novo cachorro, nomeado de
+        Pingo. Ele era uma mistura de raças, da cor bege, e após
+        uns anos teve seu rabo cortado depois de sofrer um
+        acidente nos passeios de rua.
+    </p>
+
+    <img class="foto-casal" src="casal.jpeg" alt="Foto dos meus pais">
+
+</section>
+
+<!-- CURIOSIDADES -->
+
+<section class="curiosidades" id="curiosidades">
+
+    <div class="titulo-secao">
+        <p class="numero">CAPÍTULO II</p>
+        <h2>Curiosidades sobre mim</h2>
+        <div class="linha">❦ ✦ ❦</div>
+    </div>
+
+    <p class="introducao">
+        Voltando agora para a história da Pietra,
+        aqui vão alguns fatos sobre ela:
+    </p>
+
+    <div class="lista-curiosidades">
+
+        <div class="item-curiosidade">
+            <span>✦</span> Ela sempre foi muito tímida.
+        </div>
+
+        <div class="item-curiosidade">
+            <span>✦</span> Ela ama doces.
+        </div>
+
+        <div class="item-curiosidade">
+            <span>✦</span> O apelido de infância dela é "formigão".
+        </div>
+
+        <div class="item-curiosidade">
+            <span>✦</span> Ela sempre foi apaixonada por Harry Potter.
+        </div>
+
+        <div class="item-curiosidade">
+            <span>✦</span> Ela ama dormir.
+        </div>
+
+    </div>
+
+</section>
+
+<!-- BIBLIOTECA -->
+
+<section class="biblioteca">
+
+    <h2>Entre livros e mundos mágicos</h2>
+
+    <div class="livros">📚 ✧ 📖</div>
+
+    <p>
+        Algumas histórias nos levam para lugares que nunca
+        imaginamos conhecer. Outras acabam se tornando parte
+        da nossa própria história.
+    </p>
+
+</section>
+
+<!-- ESTUDOS E SONHOS -->
+
+<section class="futuro" id="sonhos">
+
+    <div class="titulo-secao">
+        <p class="numero">CAPÍTULO III</p>
+        <h2>Meus estudos e meus sonhos</h2>
+        <div class="linha">❦ ✦ ❦</div>
+    </div>
+
+    <p>
+        Atualmente, Pietra está no 2º EM e fazendo curso técnico
+        de Desenvolvimento de Sistemas. Desde pequena, ela tinha
+        um grande interesse por tecnologia e atuação. Em 2024,
+        ela fez um curso de informática e se apaixonou ainda mais
+        pela área.
+    </p>
+
+    <p>
+        Com o tempo, ela foi descobrindo mais sobre a área de
+        atuação e teatro, e seu amor pela arte só cresceu.
+        Atualmente, ela faz teatro e pretende trabalhar entre
+        as duas áreas, já que são suas maiores paixões.
+    </p>
+
+    <!-- MEMÓRIAS -->
+
+    <div id="memorias">
+
+        <div class="titulo-secao">
+            <p class="numero">CAPÍTULO IV</p>
+            <h2>Minhas memórias</h2>
+            <div class="linha">❦ ✦ ❦</div>
+        </div>
+
+        <div class="memoria">
+
+            <h3>Minha infância e adolescência</h3>
+
+            <p>
+                Uma das minhas maiores memórias da infância foi quando
+                tinha acabado de ganhar uma irmãzinha, só que não
+                aceitava ela, até o dia em que minha mãe ameaçou a
+                doar ela e alguém bateu no portão (era entrega).
+                Eu peguei minha irmã e saí correndo para me esconder
+                com ela e ninguém roubá-la de mim.
+
+                E uma das minhas maiores memórias da adolescência
+                com toda certeza foi minha festa de 15, foi um
+                momento mágico e calmo.
+            </p>
+
+        </div>
+
+        <div class="galeria">
+
+            <img src="lola.jpeg" alt="Lola">
+
+            <img src="fundo.jpeg" alt="Uma lembrança especial">
+
+            <img src="15.jpeg" alt="Minha festa de 15 anos">
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final">
+
+    <h2>Fim deste capítulo...</h2>
+
+    <p>
+        Mas minha história ainda está sendo escrita.<br>
+        Existem muitos sonhos, lugares e memórias esperando por mim.
+    </p>
+
+    <div style="font-size: 45px; margin-top: 25px;">
+        🌹
+    </div>
+
+</section>
+
+<!-- RODAPÉ -->
+
+<footer>
+
+    <p>✦ PIETRA VILAS BOAS ✦</p>
+
+    <p style="margin-top: 12px;">
+        Uma história, infinitos capítulos.
+    </p>
+
+</footer>
+
+</body>
+</html>
